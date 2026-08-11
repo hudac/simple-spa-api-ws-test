@@ -1,0 +1,23 @@
+version: v1
+
+components:
+- name: frontend
+  docker:
+    file: frontend/Dockerfile
+    build-context: frontend
+  env:
+  - name: BACKEND_HOST
+    component-ref: backend
+  - name: BACKEND_SERVER
+    value: $(BACKEND_HOST):3000
+  files:
+  - path: /usr/share/nginx/html/config.js
+    config-ref: config.js
+  ports:
+  - 80
+- name: backend
+  docker:
+    file: backend/Dockerfile
+    build-context: backend
+  ports:
+  - 3000

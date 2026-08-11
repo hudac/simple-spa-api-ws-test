@@ -1,0 +1,15 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "8090:80"
+    environment:
+      BACKEND_SERVER: backend:3000
+    volumes:
+      - ./proxy_config.js:/usr/share/nginx/html/config.js:ro
+      #- ./separate_config.js:/usr/share/nginx/html/config.js:ro
+
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
